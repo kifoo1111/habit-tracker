@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трекер привычек</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Трекер привычек</span>
+                </div>
+                <div class="auth-buttons" id="authButtons">
+                    <button class="btn btn-outline" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i> Войти
+                    </button>
+                    <button class="btn btn-primary" id="registerBtn">
+                        <i class="fas fa-user-plus"></i> Регистрация
+                    </button>
+                </div>
+                <div class="user-info hidden" id="userInfo">
+                    <div class="user-greeting">
+                        Привет, <span class="user-name" id="userName"></span>!
+                    </div>
+                    <button class="btn btn-outline" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Выйти
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main id="mainContent">
+            <!-- Добро пожаловать -->
+            <div class="welcome-message" id="welcomeMessage">
+                <h2>Добро пожаловать в Трекер Привычек!</h2>
+                <p>Отслеживайте свои привычки, ставьте цели и достигайте их.</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-plus-circle"></i>
+                        <h3>Добавляйте привычки</h3>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Отслеживайте прогресс</h3>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-trophy"></i>
+                        <h3>Достигайте целей</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Форма входа -->
+            <div class="auth-form hidden" id="loginForm">
+                <h2><i class="fas fa-sign-in-alt"></i> Вход в аккаунт</h2>
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="Введите ваш email">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Пароль</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="Введите пароль">
+                </div>
+                <button class="btn btn-primary btn-block" id="submitLogin">
+                    <i class="fas fa-sign-in-alt"></i> Войти
+                </button>
+                <p style="text-align: center; margin-top: 1rem;">
+                    Нет аккаунта? <a href="#" id="showRegister">Зарегистрироваться</a>
+                </p>
+            </div>
+
+            <!-- Форма регистрации -->
+            <div class="auth-form hidden" id="registerForm">
+                <h2><i class="fas fa-user-plus"></i> Регистрация</h2>
+                <div class="form-group">
+                    <label for="registerName">Имя</label>
+                    <input type="text" id="registerName" class="form-control" placeholder="Введите ваше имя">
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" class="form-control" placeholder="Введите ваш email">
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Пароль</label>
+                    <input type="password" id="registerPassword" class="form-control" placeholder="Придумайте пароль">
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Подтвердите пароль</label>
+                    <input type="password" id="confirmPassword" class="form-control" placeholder="Повторите пароль">
+                </div>
+                
+                <button class="btn btn-primary btn-block" id="submitRegister">
+                    <i class="fas fa-user-plus"></i> Зарегистрироваться
+                </button>
+                <p style="text-align: center; margin-top: 1rem;">
+                    Уже есть аккаунт? <a href="#" id="showLogin">Войти</a>
+                </p>
+            </div>
+
+            <!-- Основной контент -->
+            <div class="main-content hidden" id="appContent">
+                <div class="sidebar">
+                    <h3><i class="fas fa-plus-circle"></i> Новая привычка</h3>
+                    <div class="form-group">
+                        <label for="habitName">Название привычки</label>
+                        <input type="text" id="habitName" class="form-control" placeholder="Например: Пить воду">
+                    </div>
+                    <div class="form-group">
+                        <label for="habitCategory">Категория</label>
+                        <select id="habitCategory" class="form-control">
+                            <option value="Здоровье">Здоровье</option>
+                            <option value="Спорт">Спорт</option>
+                            <option value="Учеба">Учеба</option>
+                            <option value="Работа">Работа</option>
+                            <option value="Личное">Личное</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="habitTime">Время выполнения</label>
+                        <input type="time" id="habitTime" class="form-control">
+                    </div>
+                    <button class="btn btn-success btn-block" id="addHabit">
+                        <i class="fas fa-plus"></i> Добавить привычку
+                    </button>
+
+                    <div class="stats" style="margin-top: 2rem;">
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalHabits">0</div>
+                            <div class="stat-label">Всего привычек</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="completedToday">0</div>
+                            <div class="stat-label">Выполнено сегодня</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content">
+                    <h2><i class="fas fa-tasks"></i> Мои привычки</h2>
+                    <div class="time-info">
+                        <i class="far fa-clock"></i>
+                        <span id="currentDate"></span>
+                        <span id="currentTime"></span>
+                    </div>
+                    
+                    <div class="habits-list" id="habitsList">
+                        <!-- Привычки будут добавляться сюда -->
+                    </div>
+
+                    <div class="stats" style="margin-top: 2rem;">
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalCompleted">0</div>
+                            <div class="stat-label">Всего выполнено</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="activeHabits">0</div>
+                            <div class="stat-label">Активные привычки</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="notificationContainer"></div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
